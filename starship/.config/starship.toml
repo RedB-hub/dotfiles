@@ -3,6 +3,7 @@
 format = """
 $username\
 $hostname\
+${env_var.PROMPT_TAG}\
 [](color_yellow)\
 $directory\
 [](fg:color_yellow bg:color_aqua)\
@@ -79,6 +80,10 @@ format = '[$user]($style)'
 ssh_only = true
 style = "bold fg:color_yellow"
 format = '[@$hostname]($style) '
+
+[env_var.PROMPT_TAG]
+style = "bold fg:color_orange"
+format = '[$env_value]($style) '
 
 [directory]
 style = "fg:color_fg0 bg:color_yellow"
