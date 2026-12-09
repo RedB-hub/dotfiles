@@ -1,6 +1,8 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
+$username\
+$hostname\
 [](color_yellow)\
 $directory\
 [](fg:color_yellow bg:color_aqua)\
@@ -68,10 +70,15 @@ RedHatEnterprise = "󱄛"
 Pop = ""
 
 [username]
-show_always = true
-style_user = "bg:color_orange fg:color_fg0"
-style_root = "bg:color_orange fg:color_fg0"
-format = '[ $user ]($style)'
+show_always = false
+style_user = "bold fg:color_orange"
+style_root = "bold red"
+format = '[$user]($style)'
+
+[hostname]
+ssh_only = true
+style = "bold fg:color_yellow"
+format = '[@$hostname]($style) '
 
 [directory]
 style = "fg:color_fg0 bg:color_yellow"
