@@ -1,0 +1,46 @@
+/* Waybar — Kanagawa Wave (same palette as Ghostty, Starship, btop) */
+* {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  border: none;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: #dcd7ba;
+}
+
+.modules-left, .modules-center, .modules-right {
+  margin: 6px 8px 0;
+}
+
+#workspaces, #mode, #clock, #cpu, #memory, #temperature,
+#pulseaudio, #network, #tray, #custom-notification {
+  background: #1f1f28;
+  padding: 0 12px;
+  margin: 0 3px;
+  border-radius: 10px;
+}
+
+#workspaces { padding: 0 4px; }
+#workspaces button {
+  color: #727169;
+  background: transparent;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+#workspaces button.focused { color: #1f1f28; background: #7e9cd8; }
+#workspaces button.urgent  { color: #1f1f28; background: #e46876; }
+
+#mode        { color: #1f1f28; background: #ffa066; }
+#clock       { color: #957fb8; }
+#cpu         { color: #98bb6c; }
+#memory      { color: #e6c384; }
+#temperature { color: #7fb4ca; }
+#temperature.critical { color: #e46876; }
+#pulseaudio  { color: #7aa89f; }
+#pulseaudio.muted { color: #727169; }
+#network     { color: #7e9cd8; }
+#network.disconnected { color: #e46876; }
+#custom-notification { color: #dca561; }

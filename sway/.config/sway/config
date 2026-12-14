@@ -1,0 +1,70 @@
+# Sway — my own config (replaces Fedora's /etc/sway/config).
+# Check:  sway --validate      Reload: Super+Shift+R
+# Find app names for the rules:  swaymsg -t get_tree | grep -E '"(app_id|class)"'
+
+set $mod Mod4
+set $term ghostty
+set $launcher fuzzel
+
+# Environment for portals (screen sharing in Discord/Zen) and systemd user services
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway
+
+include ~/.config/wm/common.conf
+
+floating_modifier $mod normal
+
+# --- Input / output -----------------------------------------------------
+input type:keyboard {
+    xkb_layout custom   # Lafayette (/usr/share/X11/xkb/symbols/custom)
+}
+# output * bg ~/Pictures/wallpaper.jpg fill
+
+# --- Sway-only bindings ---------------------------------------------------
+bindsym $mod+space exec $launcher
+bindsym $mod+n exec swaync-client -t -sw
+bindsym $mod+Escape exec swaylock -f -c 1f1f28
+bindsym Print exec grim -g "$(slurp)" - | wl-copy
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Sway?' -B 'Yes' 'swaymsg exit'
+
+bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioPlay exec playerctl play-pause
+
+# --- Bar, notifications, lock, polkit -------------------------------------
+bar {
+    swaybar_command waybar
+}
+exec swaync
+exec swayidle -w \
+    timeout 600 'swaylock -f -c 1f1f28' \
+    timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep 'swaylock -f -c 1f1f28'
+exec lxqt-policykit-agent
+
+# --- Look -----------------------------------------------------------------
+default_border pixel 2
+gaps inner 6
+# class                 border  bg      text    indicator child_border
+client.focused          #7e9cd8 #1f1f28 #dcd7ba #957fb8   #7e9cd8
+client.unfocused        #2a2a37 #1f1f28 #727169 #2a2a37   #2a2a37
+client.focused_inactive #2a2a37 #1f1f28 #727169 #2a2a37   #2a2a37
+
+# --- Window rules (= on-window-detected) ----------------------------------
+# Floating
+for_window [app_id="^local\.passpicker$"] floating enable, resize set 700 400, move position center
+for_window [app_id="(?i)synology"] floating enable
+for_window [app_id="(?i)pavucontrol"] floating enable
+for_window [window_role="pop-up"] floating enable
+
+# Workspaces: 1 Term · 2 Notes · 3 Web · 4 Watch · 5 Create · 6 Games · 7 Chat · 10 Music
+assign [app_id="^com\.mitchellh\.ghostty$"] workspace number 1
+assign [app_id="(?i)obsidian"] workspace number 2
+assign [app_id="(?i)^zen"] workspace number 3
+assign [app_id="(?i)(vlc|brave)"] workspace number 4
+assign [app_id="(?i)(libreoffice|foundry|dungeondraft|wonderdraft)"] workspace number 5
+assign [class="^steam$"] workspace number 6
+assign [class="(?i)discord"] workspace number 7
+assign [app_id="(?i)discord"] workspace number 7
+# Spotify sets its name late, so assign doesn't catch it
+for_window [class="(?i)spotify"] move container to workspace number 10

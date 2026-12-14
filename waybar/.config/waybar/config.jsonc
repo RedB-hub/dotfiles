@@ -1,0 +1,54 @@
+// Waybar — Kanagawa Wave pills. Reload: Super+Shift+R
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "modules-left": ["sway/workspaces", "sway/mode"],
+  "modules-center": ["clock"],
+  "modules-right": ["cpu", "memory", "temperature", "pulseaudio", "network", "tray", "custom/notification"],
+
+  "sway/workspaces": { "disable-scroll": true },
+  "sway/mode": { "format": "{}" },
+
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "cpu": { "format": "CPU {usage}%", "interval": 5 },
+  "memory": { "format": "RAM {percentage}%", "interval": 5 },
+  "temperature": {
+    // Ryzen sensor (k10temp). Check with `sensors`; adjust if it shows the wrong value.
+    "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+    "input-filename": "temp1_input",
+    "critical-threshold": 80,
+    "format": "{temperatureC}°C"
+  },
+  "pulseaudio": {
+    "format": "VOL {volume}%",
+    "format-muted": "MUTED",
+    "on-click": "pavucontrol"
+  },
+  "network": {
+    "format-ethernet": "LAN",
+    "format-wifi": "WIFI {essid}",
+    "format-disconnected": "OFFLINE",
+    "tooltip-format": "{ifname} {ipaddr}"
+  },
+  "tray": { "spacing": 8 },
+
+  // SwayNC button: click = panel, right-click = Do Not Disturb
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "●", "none": "○",
+      "dnd-notification": "◐", "dnd-none": "◌"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  }
+}

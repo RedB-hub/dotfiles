@@ -1,0 +1,55 @@
+# i3 — fallback session (X11) if Sway is unstable with the Nvidia driver.
+# Same keys as Sway (shared file). Check:  i3 -C -c ~/.config/i3/config
+# Find app names for the rules:  xprop | grep WM_CLASS   (then click the window)
+
+set $mod Mod4
+set $term ghostty
+set $launcher rofi -show drun
+
+include ~/.config/wm/common.conf
+
+floating_modifier $mod
+
+# --- Input ------------------------------------------------------------------
+exec --no-startup-id setxkbmap custom   # Lafayette
+
+# --- i3-only bindings ---------------------------------------------------------
+bindsym $mod+space exec $launcher
+bindsym $mod+Escape exec i3lock -c 1f1f28
+bindsym $mod+Shift+e exec i3-nagbar -t warning -m 'Exit i3?' -B 'Yes' 'i3-msg exit'
+
+# --- Bar, notifications, lock, polkit -------------------------------------
+bar {
+    status_command i3status
+    colors {
+        background #1f1f28
+        statusline #dcd7ba
+        focused_workspace  #7e9cd8 #7e9cd8 #1f1f28
+        inactive_workspace #1f1f28 #1f1f28 #727169
+    }
+}
+exec --no-startup-id dunst
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -n -c 1f1f28
+exec --no-startup-id lxqt-policykit-agent
+
+# --- Look -----------------------------------------------------------------
+default_border pixel 2
+# class                 border  bg      text    indicator child_border
+client.focused          #7e9cd8 #1f1f28 #dcd7ba #957fb8   #7e9cd8
+client.unfocused        #2a2a37 #1f1f28 #727169 #2a2a37   #2a2a37
+client.focused_inactive #2a2a37 #1f1f28 #727169 #2a2a37   #2a2a37
+
+# --- Window rules (X11 uses class instead of app_id) --------------------------
+for_window [class="^local\.passpicker$"] floating enable, resize set 700 400, move position center
+for_window [class="(?i)synology"] floating enable
+for_window [class="(?i)pavucontrol"] floating enable
+for_window [window_role="pop-up"] floating enable
+
+assign [class="^com\.mitchellh\.ghostty$"] workspace number 1
+assign [class="(?i)obsidian"] workspace number 2
+assign [class="(?i)^zen"] workspace number 3
+assign [class="(?i)(vlc|brave)"] workspace number 4
+assign [class="(?i)(libreoffice|foundry|dungeondraft|wonderdraft)"] workspace number 5
+assign [class="^steam$"] workspace number 6
+assign [class="(?i)discord"] workspace number 7
+for_window [class="(?i)spotify"] move container to workspace number 10
