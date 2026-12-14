@@ -2,19 +2,19 @@
 # Same keys as Sway (shared file). Check:  i3 -C -c ~/.config/i3/config
 # Find app names for the rules:  xprop | grep WM_CLASS   (then click the window)
 
-set $mod Mod4
+set $mod Mod4+Mod1+Shift+Ctrl
 set $term ghostty
 set $launcher rofi -show drun
 
 include ~/.config/wm/common.conf
 
-floating_modifier $mod
+floating_modifier Mod4
 
 # --- Input ------------------------------------------------------------------
 exec --no-startup-id setxkbmap custom   # Lafayette
 
 # --- i3-only bindings ---------------------------------------------------------
-bindsym $mod+space exec $launcher
+bindsym Mod4+space exec $launcher
 bindsym $mod+Escape exec i3lock -c 1f1f28
 bindsym $mod+Shift+e exec i3-nagbar -t warning -m 'Exit i3?' -B 'Yes' 'i3-msg exit'
 

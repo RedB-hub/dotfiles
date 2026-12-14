@@ -2,7 +2,7 @@
 # Check:  sway --validate      Reload: Super+Shift+R
 # Find app names for the rules:  swaymsg -t get_tree | grep -E '"(app_id|class)"'
 
-set $mod Mod4
+set $mod Mod4+Mod1+Shift+Ctrl
 set $term ghostty
 set $launcher fuzzel
 
@@ -11,16 +11,17 @@ exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSO
 
 include ~/.config/wm/common.conf
 
-floating_modifier $mod normal
+floating_modifier Mod4 normal
 
 # --- Input / output -----------------------------------------------------
 input type:keyboard {
-    xkb_layout custom   # Lafayette (/usr/share/X11/xkb/symbols/custom)
+    # Lafayette
+    xkb_layout custom
 }
 # output * bg ~/Pictures/wallpaper.jpg fill
 
 # --- Sway-only bindings ---------------------------------------------------
-bindsym $mod+space exec $launcher
+bindsym Mod4+space exec $launcher
 bindsym $mod+n exec swaync-client -t -sw
 bindsym $mod+Escape exec swaylock -f -c 1f1f28
 bindsym Print exec grim -g "$(slurp)" - | wl-copy

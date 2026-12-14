@@ -10,3 +10,6 @@ window-padding-balance = true
 
 # Considered : Chalk | Ghostty Default Style Dark | Miasma | Ryuuko | TokyoNight | Arthur | Kanagawa Wave
 theme = Kanagawa Wave 
+
+keybind = ctrl+insert=copy_to_clipboard
+keybind = shift+insert=paste_from_clipboard

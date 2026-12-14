@@ -52,7 +52,7 @@ source <(fzf --zsh)
 # MacPorts (/opt/local/share), Arch/Omarchy (/usr/share/zsh/plugins), Homebrew (/opt/homebrew/share)
 load_plugin() {
   local name=$1 dir
-  for dir in /opt/local/share /usr/share/zsh/plugins /opt/homebrew/share; do
+  for dir in /opt/local/share /usr/share/zsh/plugins /usr/share /opt/homebrew/share; do
     if [[ -f $dir/$name/$name.zsh ]]; then
       source $dir/$name/$name.zsh
       return
@@ -81,6 +81,8 @@ function y() {
 #   nas Sync-Cle     mount Sync-Cle
 #   nas -u           unmount Backups
 #   nas -u Sync-Cle  unmount Sync-Cle
+
+if [[ $OSTYPE == darwin* ]]; then
 nas() {
     if [[ "$1" == "-u" ]]; then
         diskutil unmount "/Volumes/${2:-Backups}" && diskutil unmount "/Volumes/${2:-Sync-Cle}"
@@ -88,6 +90,7 @@ nas() {
 	open "smb://DS423.local/${1:-Backups}" && open "smb://DS423.local/${1:-Sync-Cle}"
     fi
 }
+fi
 
 # Pick a pass entry with fzf and copy its password (cleared after 45 s)
 pp() {
