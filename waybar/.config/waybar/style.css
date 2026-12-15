@@ -16,7 +16,7 @@ window#waybar {
 }
 
 #workspaces, #mode, #clock, #cpu, #memory, #temperature,
-#pulseaudio, #network, #tray, #custom-notification {
+#pulseaudio, #network, #custom-syncthing, #tray, #custom-notification {
   background: #1f1f28;
   padding: 0 12px;
   margin: 0 3px;
@@ -41,6 +41,6 @@ window#waybar {
 #temperature.critical { color: #e46876; }
 #pulseaudio  { color: #7aa89f; }
 #pulseaudio.muted { color: #727169; }
-#network     { color: #7e9cd8; }
+#network { color: #7e9cd8; }
 #network.disconnected { color: #e46876; }
 #custom-notification { color: #dca561; }
