@@ -43,6 +43,8 @@ exec swayidle -w \
     before-sleep 'swaylock -f -c 1f1f28'
 exec lxqt-policykit-agent
 
+exec udiskie
+
 # --- Look -----------------------------------------------------------------
 default_border pixel 2
 gaps inner 6
@@ -69,3 +71,5 @@ assign [class="(?i)discord"] workspace number 7
 assign [app_id="(?i)discord"] workspace number 7
 # Spotify sets its name late, so assign doesn't catch it
 for_window [class="(?i)spotify"] move container to workspace number 10
+
+include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'
