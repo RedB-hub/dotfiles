@@ -20,7 +20,7 @@ input type:keyboard {
 }
 # output * bg ~/Pictures/wallpaper.jpg fill
 output * bg ~/Akahige/RedDoc-PC/Wallpapers/Saint-Veran-Wallpaper.jpg fill
-output * scale 1.5
+output DP-1 mode 3840x2160@120Hz scale 1.5
 
 # --- Sway-only bindings ---------------------------------------------------
 bindsym Mod4+space exec $launcher
@@ -46,7 +46,7 @@ exec swayidle -w \
 exec lxqt-policykit-agent
 
 exec udiskie --tray
-exec syncthingtray --wait
+exec flatpak run io.github.martchus.syncthingtray --wait
 
 # --- Look -----------------------------------------------------------------
 default_border pixel 2
