@@ -16,7 +16,7 @@ window#waybar {
 }
 
 #workspaces, #mode, #clock, #cpu, #memory, #temperature,
-#pulseaudio, #network, #custom-syncthing, #tray, #custom-notification {
+#pulseaudio, #network, #tray, #custom-notification {
   background: #1f1f28;
   padding: 0 12px;
   margin: 0 3px;

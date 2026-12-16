@@ -45,7 +45,8 @@ exec swayidle -w \
     before-sleep 'swaylock -f -c 1f1f28'
 exec lxqt-policykit-agent
 
-exec udiskie
+exec udiskie --tray
+exec syncthingtray --wait
 
 # --- Look -----------------------------------------------------------------
 default_border pixel 2

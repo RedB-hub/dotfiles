@@ -5,7 +5,7 @@
   "height": 32,
   "modules-left": ["sway/workspaces", "sway/mode"],
   "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "temperature", "pulseaudio", "network", "custom/syncthing", "tray", "custom/notification"],
+  "modules-right": ["cpu", "memory", "temperature", "pulseaudio", "network", "tray", "custom/notification"],
 
   "sway/workspaces": { "disable-scroll": true },
   "sway/mode": { "format": "{}" },
@@ -33,11 +33,6 @@
     "format-wifi": "WIFI {essid}",
     "format-disconnected": "OFFLINE",
     "tooltip-format": "{ifname} {ipaddr}"
-  },
-  "custom/syncthing": {
-    "exec": "systemctl --user is-active --quiet syncthing && echo SYNC || echo 'SYNC OFF'",
-    "interval": 30,
-    "on-click": "xdg-open http://localhost:8384"
   },
   "tray": { "spacing": 8 },
 
