@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Neovim (Ghostty)
+Exec=ghostty -e nvim %F
+Type=Application
+Terminal=false
+NoDisplay=true
+MimeType=text/plain;

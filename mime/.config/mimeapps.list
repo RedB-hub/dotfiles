@@ -1,0 +1,27 @@
+[Added Associations]
+image/webp=imv.desktop;
+
+[Default Applications]
+image/png=imv.desktop
+image/jpeg=imv.desktop
+image/webp=imv.desktop
+image/gif=imv.desktop
+application/pdf=org.kde.okular.desktop
+text/plain=nvim-ghostty.desktop
+text/markdown=nvim-ghostty.desktop
+application/json=nvim-ghostty.desktop
+text/javascript=nvim-ghostty.desktop
+application/javascript=nvim-ghostty.desktop
+text/html=nvim-ghostty.desktop
+text/css=nvim-ghostty.desktop
+text/x-python=nvim-ghostty.desktop
+application/x-shellscript=nvim-ghostty.desktop
+text/x-lua=nvim-ghostty.desktop
+application/toml=nvim-ghostty.desktop
+application/x-yaml=nvim-ghostty.desktop
+application/xml=nvim-ghostty.desktop
+text/x-csrc=nvim-ghostty.desktop
+x-scheme-handler/http=app.zen_browser.zen.desktop
+x-scheme-handler/https=app.zen_browser.zen.desktop
+x-scheme-handler/about=app.zen_browser.zen.desktop
+x-scheme-handler/unknown=app.zen_browser.zen.desktop
