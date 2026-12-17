@@ -57,22 +57,32 @@ client.unfocused        #2a2a37 #1f1f28 #727169 #2a2a37   #2a2a37
 client.focused_inactive #2a2a37 #1f1f28 #727169 #2a2a37   #2a2a37
 
 # --- Window rules (= on-window-detected) ----------------------------------
-# Floating
 for_window [app_id="^local\.passpicker$"] floating enable, resize set 700 400, move position center
-for_window [app_id="(?i)synology"] floating enable
+
+# Floating windows
 for_window [app_id="(?i)pavucontrol"] floating enable
+for_window [app_id="(?i)syncthingtray"] floating enable
+for_window [app_id="(?i)gearlever"] floating enable
+for_window [app_id="(?i)krename"] floating enable
+for_window [app_id="(?i)upscayl"] floating enable
+for_window [app_id="(?i)synology"] floating enable
+for_window [app_id="^xdg-desktop-portal-gtk$"] floating enable
+for_window [app_id="^app\.zen_browser\.zen$" title="^Picture-in-Picture$"] floating enable, sticky enable
+for_window [class="^steam$" title="^(Friends List|Steam Settings|Properties.*)$"] floating enable
 for_window [window_role="pop-up"] floating enable
 
-# Workspaces: 1 Term · 2 Notes · 3 Web · 4 Watch · 5 Create · 6 Games · 7 Chat · 10 Music
+# Workspaces
 assign [app_id="^com\.mitchellh\.ghostty$"] workspace number 1
-assign [app_id="(?i)obsidian"] workspace number 2
-assign [app_id="(?i)^zen"] workspace number 3
-assign [app_id="(?i)(vlc|brave)"] workspace number 4
-assign [app_id="(?i)(libreoffice|foundry|dungeondraft|wonderdraft)"] workspace number 5
-assign [class="^steam$"] workspace number 6
-assign [class="(?i)discord"] workspace number 7
-assign [app_id="(?i)discord"] workspace number 7
+assign [app_id="^md\.obsidian\.Obsidian$"] workspace number 2
+assign [app_id="^app\.zen_browser\.zen$"] workspace number 3
+assign [app_id="^com\.discordapp\.Discord$"] workspace number 4
+assign [app_id="^foundry-virtual-tabletop$"] workspace number 5
+assign [class="^steam$"] workspace number 5
+assign [class="^steam_app_"] workspace number 5
+assign [app_id="^brave-origin$"] workspace number 7
+assign [app_id="(?i)^(libreoffice|soffice)"] workspace number 8
+assign [app_id="^org\.kde\.okular$"] workspace number 8
 # Spotify sets its name late, so assign doesn't catch it
-for_window [class="(?i)spotify"] move container to workspace number 10
+for_window [app_id="^spotify$"] move container to workspace number 10
 
 include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'

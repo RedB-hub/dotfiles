@@ -7,11 +7,19 @@ vlc = [
 quicklook = [
   { run = 'qlmanage -p %s', orphan = true, desc = "Quick Look", for = "macos" },
 ]
+imv     = [{ run = 'imv "$@"', orphan = true, desc = "imv", for = "linux" }]
+okular  = [{ run = 'flatpak run org.kde.okular "$@"', orphan = true, desc = "Okular", for = "linux" }]
+rembg   = [{ run = 'for f in "$@"; do rembg i "$f" "${f%.*}-nobg.png"; done', block = true, desc = "Remove background (rembg)", for = "linux" }]
+upscayl = [{ run = 'flatpak run org.upscayl.Upscayl "$@"', orphan = true, desc = "Upscayl", for = "linux" }]
+krename = [{ run = 'krename "$@"', orphan = true, desc = "KRename", for = "linux" }]
 
 # Which opener to use for which files (checked before Yazi's defaults)
 [open]
 prepend_rules = [
   { mime = "video/*", use = ["vlc", "open"] },
   { mime = "audio/*", use = ["vlc", "open"] },
+  { mime = "image/*",         use = ["imv", "rembg", "upscayl", "krename", "reveal"] },
+  { mime = "application/pdf", use = ["okular", "krename", "reveal"] },
   { url = "*.{cr2,cr3,nef,arw,raf,dng,orf,rw2}", use = ["quicklook", "open"] },
 ]
+

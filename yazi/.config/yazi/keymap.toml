@@ -7,4 +7,5 @@ prepend_keymap = [
   { on = ["g", "o"], run = "cd ~/Akahige/RedDoc/Obsidian/AkaKinko", desc = "Obisidian Vault" },
   { on = "y", run = [ "yank", "plugin sysclip -- --action=copy" ], desc = "Yank (also to system clipboard)" },
   { on = ["g", "v"], run = "cd ~/Volumes", desc = "Volumes" },
+  { on = "R", run = 'shell --orphan -- krename "$@"', desc = "KRename selection" },
 ]
