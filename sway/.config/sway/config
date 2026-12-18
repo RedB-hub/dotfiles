@@ -18,6 +18,12 @@ input type:keyboard {
     # Lafayette
     xkb_layout custom
 }
+
+input type:pointer {
+    accel_profile flat
+    scroll_factor 0.7
+}
+
 # output * bg ~/Pictures/wallpaper.jpg fill
 output * bg ~/Akahige/RedDoc-PC/Wallpapers/Saint-Veran-Wallpaper.jpg fill
 output DP-1 mode 3840x2160@120Hz scale 1.5
